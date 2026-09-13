@@ -8,6 +8,7 @@ import paperTrackingRoutes
   from "./Modules/paperTracking/paperTracking.routes.js";
 import issueRoutes from "./Modules/add-hoc-issue/issue.routes.js";
 import researcherRevisionRoutes from "./Modules/researcher-revision-dashbaord/researcherRevision.routes.js";
+import  researcherPaperTrackingRoutes from "./Modules/researcher-paper-tracking/ResearcherPaperTracking.routes.js";
 import express from "express";
 import rateLimit from "express-rate-limit";
 import cors from "cors";
@@ -55,6 +56,7 @@ app.use("/api/v1/enquiry", enquiryRoutes);
 app.use("/api/v1/paper-tracking", paperTrackingRoutes);
 app.use("/api/v1/issues", issueRoutes);
 app.use("/api/v1/researcher-revision", researcherRevisionRoutes);
+app.use("/api/v1/researcher/paper-tracking", researcherPaperTrackingRoutes);
 
 // Default Routes
 app.get("/", (req, res) => {
