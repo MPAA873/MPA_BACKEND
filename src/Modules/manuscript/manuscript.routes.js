@@ -3,6 +3,7 @@ import { submitManuscript, getMySubmissions, getAllSubmissions, assignEditor, up
 import { protect } from "../../Middlewares/auth.middleware.js";
 import upload from "../../Middlewares/upload.middleware.js";
 import { authorizeRoles } from "../../Middlewares/role.middleware.js";
+import { getCrossrefStatus, retryCrossrefDeposit } from "./crossref.controller.js";   // 👈 NAYA
 
 const router = express.Router();
 
@@ -105,6 +106,13 @@ router.put(
   authorizeRoles("masterAdmin"),
   updatePublishedPaperIssue
 );
+
+
+router.route("/admin/crossref/:id")               // 👈 NAYA
+  .get(protect, authorizeRoles("masterAdmin"), getCrossrefStatus)
+  .post(protect, authorizeRoles("masterAdmin"), retryCrossrefDeposit);
+
+
 
 
 

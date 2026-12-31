@@ -306,6 +306,22 @@ const manuscriptSchema = new mongoose.Schema(
       trim: true,
     },
 
+
+
+    crossref: {                                   // 👈 NAYA (yahan se)
+      status: {
+        type: String,
+        enum: ["not_submitted", "submitting", "submitted", "registered", "failed"],
+        default: "not_submitted",
+      },
+      doi: String,
+      env: String,
+      batchId: { type: String, select: false },
+      message: { type: String, select: false },
+      submittedAt: Date,
+      registeredAt: Date,
+    }, 
+
     views: {
       type: Number,
       default: 0,

@@ -18,6 +18,7 @@ import {
 } from "../../utils/emailTemplates.js";
 import { addPaperLog } from "../../utils/paperTrackingHelper.js";
 import mongoose from "mongoose";
+import { queueCrossrefDeposit } from "./crossref.service.js";
 
 
 const getVolumeIssue = (publishDate) => {
@@ -676,6 +677,8 @@ export const updateSubmissionStatus = async (req, res) => {
         };
 
         await manuscript.save();
+
+        queueCrossrefDeposit(manuscript._id);
 
         await addPaperLog({
           manuscriptId: manuscript._id,
